@@ -1,0 +1,4 @@
+name: WFarmer
+version: '1.2.0'
+main: me.penguinx13.wfarmer.WFarmer
+api-version: '1.19'
