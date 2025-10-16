@@ -16,8 +16,11 @@ import org.bukkit.scheduler.BukkitRunnable;
 
 import net.md_5.bungee.api.ChatMessageType;
 import net.md_5.bungee.api.chat.TextComponent;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class BlockBreakListener implements Listener {
+	private static final Logger log = LoggerFactory.getLogger(BlockBreakListener.class);
 	private final ConfigManager config;
 	private final WFarmer plugin;
 	private final DataConfigManager data;
@@ -52,6 +55,8 @@ public class BlockBreakListener implements Listener {
 
 		Material type = brokenBlock.getType();
 		if (isSupportedCrop(type)) {
+			player.spigot().sendMessage(ChatMessageType.ACTION_BAR,
+					new TextComponent("§6" + type.name() + "§f not supported"));
 			event.setCancelled(true);
 			return;
 		}

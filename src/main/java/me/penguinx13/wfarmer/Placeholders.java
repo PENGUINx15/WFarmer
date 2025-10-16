@@ -4,6 +4,7 @@ import me.clip.placeholderapi.expansion.PlaceholderExpansion;
 
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
+import org.jetbrains.annotations.NotNull;
 
 public class Placeholders extends PlaceholderExpansion {
 
@@ -14,13 +15,13 @@ public class Placeholders extends PlaceholderExpansion {
     }
 
     @Override
-    public String getIdentifier() {
+    public @NotNull String getIdentifier() {
         // Ідентифікатор плейсхолдера - це текст, який буде використовуватися у синтаксисі плейсхолдера.
         return "wfarmer";
     }
 
     @Override
-    public String getAuthor() {
+    public @NotNull String getAuthor() {
         // Поверніть ім'я або авторів плейсхолдера.
         return "penguin";
     }

@@ -1,0 +1,18 @@
+location:
+  world: newspawn
+  maxX: 72
+  minX: 49
+  maxY: 31
+  minY: 28
+  maxZ: 527
+  minZ: 506
+corps:
+  1:
+    corp: CARROTS
+    cost: 5
+  2:
+    corp: POTATOES
+    cost: 10
+defaultValues:
+  backpack: 50
+  costmultiplier: 1.0

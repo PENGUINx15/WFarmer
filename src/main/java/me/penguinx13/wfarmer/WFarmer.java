@@ -58,8 +58,8 @@ public class WFarmer extends JavaPlugin implements Listener {
                 }  
             }
         }
-        Integer reward = config.corpRewards.get(blockType);
-        return reward;
+        assert config != null;
+        return config.corpRewards.get(blockType);
     }
 
     public double getCostMultiplier(Player player) {
