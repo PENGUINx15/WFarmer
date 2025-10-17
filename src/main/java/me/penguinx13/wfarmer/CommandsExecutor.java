@@ -6,6 +6,7 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
+import org.jetbrains.annotations.NotNull;
 
 public class CommandsExecutor implements CommandExecutor {
 	
@@ -18,22 +19,20 @@ public class CommandsExecutor implements CommandExecutor {
     }
 
     @Override
-    public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+    public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, String[] args) {
         if (args.length < 1) {
             sender.sendMessage("§cНедостаточно аргументов.");
             return false;
         }
 
         if (args[0].equalsIgnoreCase("claim")) {
-            if (sender instanceof Player) {
-                Player player = (Player) sender;
+            if (sender instanceof Player player) {
                 plugin.claimCurrencyReward(player);
             } else {
                 sender.sendMessage("§cЭту команду моут использовать только игроки.");
             }
         } else if (args[0].equalsIgnoreCase("info")) {
-            if (sender instanceof Player) {
-                Player player = (Player) sender;
+            if (sender instanceof Player player) {
                 plugin.showPlayerInfo(player);
             } else {
             	sender.sendMessage("§cЭту команду моут использовать только игроки.");
@@ -47,7 +46,7 @@ public class CommandsExecutor implements CommandExecutor {
             	sender.sendMessage("§cУ вас нету разрешения.");
             }
         } else if (args[0].equalsIgnoreCase("up")) {
-            if (sender.hasPermission("wmine.up")) {
+            if (sender.hasPermission("wfarmer.up")) {
                 if (args.length < 5) {
                     sender.sendMessage("§cНедостаточно аргуменов для команды 'up'.");
                     return false;
